@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Craft</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">Potential vs Practice</p>
+      <div class="hero-copy">
+        <h1>Potential feels good. Practice builds a life.</h1>
+        <p>
+          Choose one craft. Commit to a small window. Show up long enough for identity to
+          notice.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="hero-question">What will you practice today?</p>
+        <p id="heroStatus" class="hero-status">No session running.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel-primary" aria-labelledby="practiceTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Today</p>
+            <h2 id="practiceTitle">Practice Session</h2>
+          </div>
+          <button id="resetPracticeBtn" class="ghost-button" type="button">Reset</button>
+        </div>
+
+        <form id="practiceForm" class="practice-form">
+          <label class="field">
+            <span>Choose your craft</span>
+            <div class="craft-input-row">
+              <select id="craftSelect"></select>
+              <input id="newCraftInput" type="text" placeholder="Add a craft">
+              <button id="addCraftBtn" class="secondary-button" type="button">Add</button>
+            </div>
+          </label>
+
+          <fieldset class="field">
+            <legend>How long will you practice?</legend>
+            <div id="durationOptions" class="duration-grid"></div>
+          </fieldset>
+
+          <div class="practice-actions">
+            <button id="startSessionBtn" class="primary-button" type="submit">Start Practice</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel timer-panel" aria-labelledby="timerTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Focus</p>
+            <h2 id="timerTitle">Practice Timer</h2>
+          </div>
+        </div>
+
+        <div class="timer-shell">
+          <div class="progress-ring">
+            <svg viewBox="0 0 120 120" class="ring-svg" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" class="ring-track"></circle>
+              <circle cx="60" cy="60" r="52" class="ring-progress" id="ringProgress"></circle>
+            </svg>
+            <div class="ring-content">
+              <p class="timer-label" id="activeCraftLabel">No craft selected</p>
+              <p class="timer-value" id="timerValue">00:00</p>
+              <p class="timer-subtext" id="timerSubtext">Commit to minutes, not perfection.</p>
+            </div>
+          </div>
+
+          <blockquote id="quoteText" class="quote">Potential waits. Practice begins.</blockquote>
+
+          <div class="timer-actions">
+            <button id="completeSessionBtn" class="primary-button" type="button" disabled>Complete</button>
+            <button id="cancelSessionBtn" class="ghost-button" type="button" disabled>Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel reflection-panel" aria-labelledby="reflectionTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">After</p>
+            <h2 id="reflectionTitle">Quick Reflection</h2>
+          </div>
+        </div>
+
+        <form id="reflectionForm" class="reflection-form">
+          <label class="field">
+            <span>What did you practice?</span>
+            <input id="reflectionPracticeInput" type="text" placeholder="Fingerpicking, paddling, first draft...">
+          </label>
+
+          <fieldset class="field">
+            <legend>How did it feel?</legend>
+            <div class="mood-grid">
+              <label class="mood-pill"><input type="radio" name="mood" value="felt good" checked> 😄 Felt good</label>
+              <label class="mood-pill"><input type="radio" name="mood" value="neutral"> 😐 Neutral</label>
+              <label class="mood-pill"><input type="radio" name="mood" value="hard"> 😤 Hard</label>
+            </div>
+          </fieldset>
+
+          <label class="field">
+            <span>What did you notice?</span>
+            <textarea id="reflectionNotesInput" rows="4" placeholder="Optional note"></textarea>
+          </label>
+
+          <button id="saveReflectionBtn" class="primary-button" type="submit" disabled>Save Session</button>
+        </form>
+      </section>
+
+      <section class="panel stats-panel" aria-labelledby="identityTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Identity</p>
+            <h2 id="identityTitle">Who You’re Becoming</h2>
+          </div>
+        </div>
+
+        <div id="identitySummary" class="identity-summary"></div>
+        <div id="craftStats" class="stats-list"></div>
+      </section>
+
+      <section class="panel ideas-panel" aria-labelledby="ideasTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Potential Mode</p>
+            <h2 id="ideasTitle">Ideas vs Practice</h2>
+          </div>
+        </div>
+
+        <form id="ideaForm" class="idea-form">
+          <label class="field">
+            <span>Capture the idea, then choose the practice.</span>
+            <div class="idea-input-row">
+              <input id="ideaInput" type="text" placeholder="Song, app, lesson, story, project...">
+              <button class="secondary-button" type="submit">Capture</button>
+            </div>
+          </label>
+        </form>
+
+        <div class="gap-card">
+          <div class="gap-metrics">
+            <div>
+              <p class="metric-label">Ideas captured</p>
+              <p id="ideasCount" class="metric-value">0</p>
+            </div>
+            <div>
+              <p class="metric-label">Practice sessions</p>
+              <p id="sessionsCount" class="metric-value">0</p>
+            </div>
+          </div>
+          <div class="gap-bar">
+            <div id="ideasBar" class="gap-fill ideas-fill"></div>
+            <div id="practiceBar" class="gap-fill practice-fill"></div>
+          </div>
+          <p id="gapPrompt" class="gap-prompt">Which one will you practice today?</p>
+        </div>
+
+        <div id="ideasList" class="ideas-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
